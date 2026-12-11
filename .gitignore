@@ -1,0 +1,36 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Environment variables
+.env
+.env*.local
+!.env.example
+
+# Testing & Coverage
+/coverage
+/playwright-report
+/test-results
+/blob-report
+/.playwright
+
+# Logs & OS
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
+
+# Local dev uploads & local embedded Postgres data
+/uploads/private
+/public/uploads/dev
+/.pgdata
+/backups

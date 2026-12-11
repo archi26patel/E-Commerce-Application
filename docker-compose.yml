@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PG_LOCAL_USER:-postgres}
+      POSTGRES_PASSWORD: ${PG_LOCAL_PASSWORD:-postgres}
+      POSTGRES_DB: ${PG_LOCAL_DB:-quickora_dev}
+    ports:
+      - '5432:5432'
+    volumes:
+      - quickora_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${PG_LOCAL_USER:-postgres}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      DATABASE_URL: postgresql://${PG_LOCAL_USER:-postgres}:${PG_LOCAL_PASSWORD:-postgres}@postgres:5432/${PG_LOCAL_DB:-quickora_dev}?schema=public
+      SESSION_SECRET: ${SESSION_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      OTP_PEPPER: ${OTP_PEPPER}
+      OTP_DEV_ECHO: 'false'
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      NEXT_PUBLIC_RAZORPAY_KEY_ID: ${NEXT_PUBLIC_RAZORPAY_KEY_ID:-}
+
+volumes:
+  quickora_pgdata:
