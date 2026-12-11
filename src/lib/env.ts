@@ -95,7 +95,13 @@ export function getServerEnv(): ServerEnv {
   }
   if (cachedServerEnv) return cachedServerEnv;
 
-  const parsed = serverEnvSchema.safeParse(process.env);
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  const parsed = serverEnvSchema.safeParse({
+    ...process.env,
+    APP_URL: process.env.APP_URL || (vercelHost ? `https://${vercelHost}` : undefined),
+    OTP_DEV_ECHO:
+      process.env.OTP_DEV_ECHO ?? (process.env.NODE_ENV === 'production' ? 'false' : 'true'),
+  });
   if (!parsed.success) {
     const formatted = parsed.error.issues
       .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
