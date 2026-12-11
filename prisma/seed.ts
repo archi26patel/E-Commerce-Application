@@ -142,61 +142,61 @@ async function seedUsersAndCatalog() {
     fullName: string;
     roleCode: (typeof SYSTEM_ROLES)[number];
   }> = [
-    {
-      email: 'superadmin@quickora.in',
-      phone: '9000000001',
-      fullName: 'Aarav Sharma (Super Admin)',
-      roleCode: 'SUPER_ADMIN',
-    },
-    {
-      email: 'admin@quickora.in',
-      phone: '9000000002',
-      fullName: 'Priya Nair (Operations Admin)',
-      roleCode: 'ADMIN',
-    },
-    {
-      email: 'seller@quickora.in',
-      phone: '9000000003',
-      fullName: 'Rohan Mehta (FreshMart Seller)',
-      roleCode: 'SELLER',
-    },
-    {
-      email: 'seller2@quickora.in',
-      phone: '9000000009',
-      fullName: 'Suresh Rao (DailyNeeds Seller)',
-      roleCode: 'SELLER',
-    },
-    {
-      email: 'wh.manager@quickora.in',
-      phone: '9000000004',
-      fullName: 'Vikram Joshi (Dark Store Manager)',
-      roleCode: 'WAREHOUSE_MANAGER',
-    },
-    {
-      email: 'wh.staff@quickora.in',
-      phone: '9000000005',
-      fullName: 'Kiran Patel (Warehouse Picker)',
-      roleCode: 'WAREHOUSE_STAFF',
-    },
-    {
-      email: 'rider@quickora.in',
-      phone: '9000000006',
-      fullName: 'Arjun Verma (Delivery Partner)',
-      roleCode: 'DELIVERY_PARTNER',
-    },
-    {
-      email: 'support@quickora.in',
-      phone: '9000000007',
-      fullName: 'Neha Gupta (Support Lead)',
-      roleCode: 'CUSTOMER_SUPPORT',
-    },
-    {
-      email: 'customer@quickora.in',
-      phone: '9000000008',
-      fullName: 'Ananya Iyer (Customer)',
-      roleCode: 'CUSTOMER',
-    },
-  ];
+      {
+        email: 'superadmin@quickora.in',
+        phone: '9000000001',
+        fullName: 'Aarav Sharma (Super Admin)',
+        roleCode: 'SUPER_ADMIN',
+      },
+      {
+        email: 'admin@quickora.in',
+        phone: '9000000002',
+        fullName: 'Priya Nair (Operations Admin)',
+        roleCode: 'ADMIN',
+      },
+      {
+        email: 'seller@quickora.in',
+        phone: '9000000003',
+        fullName: 'Rohan Mehta (FreshMart Seller)',
+        roleCode: 'SELLER',
+      },
+      {
+        email: 'seller2@quickora.in',
+        phone: '9000000009',
+        fullName: 'Suresh Rao (DailyNeeds Seller)',
+        roleCode: 'SELLER',
+      },
+      {
+        email: 'wh.manager@quickora.in',
+        phone: '9000000004',
+        fullName: 'Vikram Joshi (Dark Store Manager)',
+        roleCode: 'WAREHOUSE_MANAGER',
+      },
+      {
+        email: 'wh.staff@quickora.in',
+        phone: '9000000005',
+        fullName: 'Kiran Patel (Warehouse Picker)',
+        roleCode: 'WAREHOUSE_STAFF',
+      },
+      {
+        email: 'rider@quickora.in',
+        phone: '9000000006',
+        fullName: 'Arjun Verma (Delivery Partner)',
+        roleCode: 'DELIVERY_PARTNER',
+      },
+      {
+        email: 'support@quickora.in',
+        phone: '9000000007',
+        fullName: 'Neha Gupta (Support Lead)',
+        roleCode: 'CUSTOMER_SUPPORT',
+      },
+      {
+        email: 'customer@quickora.in',
+        phone: '9000000008',
+        fullName: 'Ananya Iyer (Customer)',
+        roleCode: 'CUSTOMER',
+      },
+    ];
 
   const roles = await prisma.role.findMany();
   const roleMap = new Map(roles.map((r) => [r.code, r.id]));
@@ -1461,21 +1461,50 @@ async function seedSupportAndNotifications() {
   }
 }
 
+// async function main() {
+//   await seedRolesAndPermissions();
+//   await seedSystemSettings();
+//   await seedUsersAndCatalog();
+//   await seedSupportAndNotifications();
 async function main() {
+  console.log('STEP 1: Seeding Roles and Permissions...');
   await seedRolesAndPermissions();
+  console.log('STEP 1 COMPLETED');
+
+  console.log('STEP 2: Seeding System Settings...');
   await seedSystemSettings();
+  console.log('STEP 2 COMPLETED');
+
+  console.log('STEP 3: Seeding Users and Catalog...');
   await seedUsersAndCatalog();
+  console.log('STEP 3 COMPLETED');
+
+  console.log('STEP 4: Seeding Support and Notifications...');
   await seedSupportAndNotifications();
-  const [roleCount, userCount, whCount, productCount] = await Promise.all([
-    prisma.role.count(),
-    prisma.user.count(),
-    prisma.warehouse.count(),
-    prisma.product.count(),
-  ]);
+  console.log('STEP 4 COMPLETED');
+
+  const [roleCount, userCount, whCount, productCount] =
+    await Promise.all([
+      prisma.role.count(),
+      prisma.user.count(),
+      prisma.warehouse.count(),
+      prisma.product.count()
+    ]);
+
   console.log(
     `Seeded QUICKORA DB: ${roleCount} roles, ${userCount} users, ${whCount} dark stores, ${productCount} products.`
   );
 }
+const [roleCount, userCount, whCount, productCount] = await Promise.all([
+  prisma.role.count(),
+  prisma.user.count(),
+  prisma.warehouse.count(),
+  prisma.product.count(),
+]);
+console.log(
+  `Seeded QUICKORA DB: ${roleCount} roles, ${userCount} users, ${whCount} dark stores, ${productCount} products.`
+);
+// }
 
 main()
   .catch((err) => {
