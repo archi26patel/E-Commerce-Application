@@ -1461,50 +1461,21 @@ async function seedSupportAndNotifications() {
   }
 }
 
-// async function main() {
-//   await seedRolesAndPermissions();
-//   await seedSystemSettings();
-//   await seedUsersAndCatalog();
-//   await seedSupportAndNotifications();
 async function main() {
-  console.log('STEP 1: Seeding Roles and Permissions...');
   await seedRolesAndPermissions();
-  console.log('STEP 1 COMPLETED');
-
-  console.log('STEP 2: Seeding System Settings...');
   await seedSystemSettings();
-  console.log('STEP 2 COMPLETED');
-
-  console.log('STEP 3: Seeding Users and Catalog...');
   await seedUsersAndCatalog();
-  console.log('STEP 3 COMPLETED');
-
-  console.log('STEP 4: Seeding Support and Notifications...');
   await seedSupportAndNotifications();
-  console.log('STEP 4 COMPLETED');
-
-  const [roleCount, userCount, whCount, productCount] =
-    await Promise.all([
-      prisma.role.count(),
-      prisma.user.count(),
-      prisma.warehouse.count(),
-      prisma.product.count()
-    ]);
-
+  const [roleCount, userCount, whCount, productCount] = await Promise.all([
+    prisma.role.count(),
+    prisma.user.count(),
+    prisma.warehouse.count(),
+    prisma.product.count(),
+  ]);
   console.log(
     `Seeded QUICKORA DB: ${roleCount} roles, ${userCount} users, ${whCount} dark stores, ${productCount} products.`
   );
 }
-const [roleCount, userCount, whCount, productCount] = await Promise.all([
-  prisma.role.count(),
-  prisma.user.count(),
-  prisma.warehouse.count(),
-  prisma.product.count(),
-]);
-console.log(
-  `Seeded QUICKORA DB: ${roleCount} roles, ${userCount} users, ${whCount} dark stores, ${productCount} products.`
-);
-// }
 
 main()
   .catch((err) => {
